@@ -98,7 +98,7 @@ export default function Login() {
 
             // Redirect after successful authentication
 
-            router.push("/dashboard");
+            router.push("/form");
 
         } catch (error) {
             setApiError(
