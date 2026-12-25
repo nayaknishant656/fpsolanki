@@ -1,7 +1,9 @@
-import React from 'react'
+import UserList from "../components/users/usersList"
 
-export default function page() {
+export default function UsersPage() {
     return (
-        <div>This the page of the individual user in the following</div>
-    )
+        <main>
+            <UserList />
+        </main>
+    );
 }
