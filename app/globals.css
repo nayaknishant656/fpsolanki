@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+/*
+  Design tokens for FPSolanki (minimal light palette matching Header).
+  When Header is migrated from hardcoded light utilities to semantic tokens,
+  a @media (prefers-color-scheme: dark) override can be enabled here cleanly.
+*/
+:root {
+  color-scheme: light;
+  --background: #fafafa;
+  --surface: #ffffff;
+  --surface-subtle: #f4f4f5;
+  --foreground: #09090b;
+  --foreground-muted: #52525b;
+  --foreground-subtle: #71717a;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --accent-foreground: #ffffff;
+  --success: #15803d;
+  --success-soft: #f0fdf4;
+  --warning: #a16207;
+  --warning-soft: #fefce8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--foreground-muted);
+  --color-subtle: var(--foreground-subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  :where(a:any-link, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .fp-container {
+    @apply mx-auto w-full max-w-7xl px-6;
+  }
+
+  .fp-surface {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .fp-btn-primary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium transition-colors;
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  .fp-btn-primary:hover {
+    background-color: var(--accent-hover);
+  }
+
+  .fp-btn-secondary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium transition-colors;
+    background-color: var(--surface);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+  }
+
+  .fp-btn-secondary:hover {
+    background-color: var(--surface-subtle);
+    border-color: var(--border-strong);
+  }
+
+  .fp-hero-grid {
+    background-image:
+      linear-gradient(to right, rgb(228 228 231 / 0.55) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(228 228 231 / 0.55) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 65% at 50% 0%, #000 35%, transparent 100%);
+  }
+
+  .fp-skip-link {
+    position: absolute;
+    inset-inline-start: 1rem;
+    inset-block-start: -100%;
+    z-index: 50;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    background-color: var(--foreground);
+    color: var(--surface);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .fp-skip-link:focus-visible {
+    inset-block-start: 1rem;
+  }
+}
