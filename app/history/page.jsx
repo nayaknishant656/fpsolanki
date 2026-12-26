@@ -1,7 +1,5 @@
-import React from 'react'
+import ActivityHistory from "../components/history/Activityhistory";
 
-export default function page() {
-    return (
-        <div>this page will have the all the logs of the history</div>
-    )
+export default function HistoryPage() {
+    return <ActivityHistory />;
 }
