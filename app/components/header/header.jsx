@@ -8,9 +8,9 @@ export default function Header() {
 
     const navigation = [
         { name: "Home", href: "/" },
-        { name: "Form", href: "/form" },
-        { name: "List Users", href: "/listuser" },
         { name: "User", href: "/user" },
+        { name: "Form", href: "/form" },
+        { name: "History/Logs", href: "/history" },
         { name: "Login", href: "/login" },
     ];
 
